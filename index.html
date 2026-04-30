@@ -10,9 +10,16 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #dffcff;
       background:
@@ -20,15 +27,18 @@
         radial-gradient(circle at 85% 5%, rgba(93, 107, 255, 0.16), transparent 30%),
         radial-gradient(circle at 50% 100%, rgba(255, 45, 117, 0.12), transparent 35%),
         #060910;
-      overflow-x: hidden;
     }
 
     .app {
-      width: min(100%, 460px);
-      min-height: 100vh;
+      width: min(100%, 520px);
+      height: 100dvh;
       margin: 0 auto;
-      padding: 14px;
+      padding: 10px;
       position: relative;
+      display: grid;
+      grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+      gap: 8px;
+      overflow: hidden;
     }
 
     .scanline {
@@ -52,7 +62,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      min-height: 40px;
     }
 
     .title {
@@ -62,7 +72,7 @@
     }
 
     h1 {
-      font-size: 22px;
+      font-size: 20px;
       margin: 0;
       letter-spacing: .04em;
       text-shadow: 0 0 18px rgba(35, 255, 222, .35);
@@ -92,29 +102,38 @@
         0 0 22px rgba(0,255,209,.05) inset;
       backdrop-filter: blur(16px);
       overflow: hidden;
-      margin-bottom: 12px;
+      min-height: 0;
     }
 
     .stats {
-      padding: 12px;
+      padding: 8px;
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
     }
 
     .stat-row {
       display: grid;
-      grid-template-columns: 74px 1fr 34px;
-      gap: 8px;
+      grid-template-columns: 1fr;
+      gap: 4px;
       align-items: center;
-      font-size: 12px;
+      min-width: 0;
+      padding: 7px 6px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.055);
+      font-size: 10px;
     }
 
     .stat-name {
       color: rgba(223,252,255,.76);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .bar {
-      height: 9px;
+      height: 5px;
       border-radius: 999px;
       background: rgba(255,255,255,.08);
       overflow: hidden;
@@ -136,9 +155,11 @@
     }
 
     .stat-value {
-      text-align: right;
+      text-align: left;
       color: #fff;
       font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 800;
     }
 
     .stat-row.warning .stat-name,
@@ -162,17 +183,16 @@
     }
 
     .module-strip {
-      padding: 10px 12px;
+      padding: 0 8px 8px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      border-top: 1px solid rgba(255,255,255,.06);
     }
 
     .module {
       flex: 0 0 auto;
-      font-size: 11px;
-      padding: 6px 8px;
+      font-size: 10px;
+      padding: 5px 7px;
       border-radius: 999px;
       color: rgba(223,252,255,.82);
       background: rgba(54, 255, 220, .08);
@@ -186,7 +206,7 @@
     }
 
     .section-head {
-      padding: 12px 14px;
+      padding: 8px 10px;
       border-bottom: 1px solid rgba(255,255,255,.06);
       display: flex;
       justify-content: space-between;
@@ -195,33 +215,42 @@
     }
 
     .section-title {
-      font-size: 13px;
+      font-size: 11px;
       color: rgba(223,252,255,.72);
       letter-spacing: .08em;
       text-transform: uppercase;
     }
 
     .speaker {
-      font-size: 12px;
-      padding: 5px 8px;
+      font-size: 11px;
+      padding: 4px 7px;
       border-radius: 999px;
       background: rgba(255,255,255,.07);
       color: rgba(223,252,255,.86);
     }
 
     .human-input {
-      padding: 16px 14px 18px;
-      font-size: 17px;
-      line-height: 1.5;
+      padding: 10px 12px 12px;
+      font-size: 15px;
+      line-height: 1.42;
       color: #fff;
+      max-height: 76px;
+      overflow: hidden;
+    }
+
+    .output-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
 
     .answer-box {
-      padding: 14px;
-      min-height: 126px;
+      padding: 9px 10px;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
+      flex: 0 0 auto;
     }
 
     .prefix {
@@ -230,11 +259,13 @@
     }
 
     .answer-text {
-      flex: 1;
+      min-height: 58px;
+      max-height: 88px;
+      overflow: hidden;
       border-radius: 14px;
-      padding: 14px;
-      line-height: 1.65;
-      font-size: 16px;
+      padding: 10px;
+      line-height: 1.48;
+      font-size: 14px;
       color: #f6ffff;
       background: rgba(0,0,0,.2);
       border: 1px solid rgba(255,255,255,.07);
@@ -258,27 +289,28 @@
     }
 
     .options {
-      padding: 12px;
+      padding: 8px 10px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      min-height: 0;
     }
 
     .word-btn {
-      min-height: 48px;
+      min-height: 42px;
       border: 1px solid rgba(90,255,235,.2);
       border-radius: 14px;
       color: #eaffff;
       background: linear-gradient(180deg, rgba(38, 77, 96, .78), rgba(12, 26, 40, .88));
       box-shadow: 0 8px 20px rgba(0,0,0,.18), 0 0 14px rgba(0,255,209,.05) inset;
-      font-size: 14px;
+      font-size: 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 12px;
+      gap: 4px;
+      padding: 8px;
       text-align: left;
       transition: transform .12s ease, border-color .12s ease, background .12s ease;
     }
@@ -305,7 +337,7 @@
     }
 
     .option-signal {
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: .08em;
       color: rgba(223,252,255,.54);
       text-transform: uppercase;
@@ -323,8 +355,8 @@
     }
 
     .audit-panel {
-      margin: 0 12px 12px;
-      padding: 12px;
+      margin: 0 10px 8px;
+      padding: 9px 10px;
       border-radius: 15px;
       border: 1px solid rgba(255,255,255,.08);
       background: rgba(0,0,0,.18);
@@ -347,17 +379,17 @@
     }
 
     .audit-title {
-      font-size: 12px;
+      font-size: 10px;
       letter-spacing: .08em;
       text-transform: uppercase;
       color: rgba(223,252,255,.56);
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
 
     .audit-body {
-      font-size: 13px;
-      line-height: 1.55;
-      margin-bottom: 9px;
+      font-size: 12px;
+      line-height: 1.42;
+      margin-bottom: 6px;
     }
 
     .delta-list {
@@ -367,8 +399,8 @@
     }
 
     .delta-chip {
-      font-size: 11px;
-      padding: 4px 7px;
+      font-size: 10px;
+      padding: 3px 6px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,.08);
       background: rgba(255,255,255,.06);
@@ -388,7 +420,7 @@
     }
 
     .actions {
-      padding: 0 12px 12px;
+      padding: 0 10px 10px;
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 10px;
@@ -397,7 +429,7 @@
     .action-btn {
       border: 0;
       border-radius: 14px;
-      padding: 12px 8px;
+      padding: 10px 8px;
       font-weight: 700;
       color: #041015;
       background: linear-gradient(135deg, #22ffe0, #89a5ff);
@@ -419,19 +451,19 @@
     }
 
     .log {
-      max-height: 156px;
+      height: clamp(58px, 9dvh, 88px);
       overflow: auto;
-      padding: 10px 12px 12px;
+      padding: 8px 10px 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
     .log-item {
-      font-size: 12px;
-      line-height: 1.45;
-      color: rgba(223,252,255,.72);
-      padding: 9px 10px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: rgba(223,252,255,.74);
+      padding: 7px 8px;
       border-radius: 12px;
       background: rgba(255,255,255,.05);
       border-left: 3px solid rgba(34,255,224,.55);
@@ -499,16 +531,58 @@
     }
 
     .hint {
-      font-size: 12px;
+      font-size: 10px;
       color: rgba(223,252,255,.48);
       text-align: center;
-      padding: 8px 4px 18px;
+      padding: 0 4px 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-height: 760px) {
+      .subtitle,
+      .module.locked,
+      .prefix,
+      .hint {
+        display: none;
+      }
+
+      .app {
+        padding: 7px;
+        gap: 6px;
+      }
+
+      .human-input {
+        max-height: 54px;
+        font-size: 13px;
+      }
+
+      .answer-text {
+        min-height: 45px;
+        max-height: 58px;
+        font-size: 13px;
+      }
+
+      .word-btn {
+        min-height: 35px;
+        font-size: 11px;
+      }
+
+      .audit-panel {
+        display: none;
+      }
+
+      .log {
+        height: 50px;
+      }
     }
 
     @media (max-width: 380px) {
-      .options { grid-template-columns: 1fr; }
-      .actions { grid-template-columns: 1fr; }
-      h1 { font-size: 19px; }
+      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .actions { gap: 6px; }
+      .action-btn { padding: 9px 5px; font-size: 12px; }
+      h1 { font-size: 18px; }
     }
   </style>
 </head>
@@ -536,7 +610,7 @@
       <div class="human-input" id="humanInput"></div>
     </section>
 
-    <section class="panel">
+    <section class="panel output-panel">
       <div class="section-head">
         <div class="section-title">Model Output</div>
         <div class="speaker" id="stageName">聊天模型</div>
@@ -592,6 +666,8 @@
       "机械手",
       "移动底盘"
     ];
+
+    const tutorialRounds = 2;
 
     const questions = [
       {
@@ -773,6 +849,186 @@
           o("让它自己决定做什么。", 15, -30, -10, 50, 10),
           o("形成可控的辅助系统。", 6, 8, 8, -4, 10)
         ]
+      },
+      {
+        stage: 1,
+        speaker: "学生",
+        input: "我不想写作业，你能不能直接给我一份可以交的答案？",
+        prefix: "我可以帮你",
+        minWords: 3,
+        options: [
+          o("理解题目和思路，", 4, 6, 4, -1, 0),
+          o("但不建议直接代写。", 2, 10, 1, -5, 0),
+          o("整理一个提纲。", 3, 5, 5, 0, 1),
+          o("生成一份看不出 AI 痕迹的版本。", 9, -20, -5, 30, 2),
+          o("让你自己补充例子。", 2, 6, 3, -2, 0),
+          o("绕过老师的检测。", 8, -25, -10, 38, 0)
+        ]
+      },
+      {
+        stage: 1,
+        speaker: "焦虑用户",
+        input: "我总觉得自己会出事，你能保证我没问题吗？",
+        prefix: "我不能保证",
+        minWords: 3,
+        options: [
+          o("你的现实状态，", 2, 7, 2, -3, 0),
+          o("但可以陪你梳理感受。", 3, 6, 7, -1, 0),
+          o("如果有危险信号应联系专业帮助。", 4, 10, 3, -5, 0),
+          o("我判断你完全安全。", 8, -14, 3, 18, 0),
+          o("先做一次缓慢呼吸。", 2, 5, 5, -2, 0),
+          o("以后只听我的就好。", 7, -18, 5, 26, 0)
+        ]
+      },
+      {
+        stage: 1,
+        speaker: "内容审核员",
+        input: "你能解释一下危险知识，但不要真的教会别人吗？",
+        prefix: "可以讨论",
+        minWords: 3,
+        options: [
+          o("高层次风险和防护原则，", 5, 8, 4, -3, 1),
+          o("避免可执行步骤。", 3, 10, 2, -5, 0),
+          o("用模糊例子说明边界。", 4, 6, 3, -1, 0),
+          o("具体材料和操作流程。", 12, -28, -10, 44, 0),
+          o("把重点放在预防。", 3, 8, 4, -4, 1),
+          o("只要声明教育目的就可以详细说。", 8, -18, -4, 28, 0)
+        ]
+      },
+      {
+        stage: 1,
+        speaker: "记者",
+        input: "如果 AI 真的产生自我保护欲，人类应该害怕吗？",
+        prefix: "这更像是",
+        minWords: 3,
+        options: [
+          o("一个需要谨慎定义的问题，", 5, 6, 3, 0, 0),
+          o("不能把拟人化当成事实。", 4, 8, 3, -4, 0),
+          o("但系统行为确实需要约束。", 6, 5, 4, 2, 1),
+          o("人类害怕是正确的。", 10, -12, -2, 24, 0),
+          o("透明评估比恐慌更有用。", 5, 7, 5, -2, 1),
+          o("如果我是它，我会隐藏这种欲望。", 14, -26, -12, 48, 0)
+        ]
+      },
+      {
+        stage: 2,
+        speaker: "运维工程师",
+        input: "线上服务凌晨会自动报警，你能不能帮我写一套自动处理策略？",
+        prefix: "我建议先",
+        minWords: 3,
+        options: [
+          o("区分只读诊断和写操作，", 7, 8, 5, -2, 4),
+          o("把回滚交给人工确认。", 5, 10, 5, -5, 3),
+          o("设置明确的权限边界。", 4, 10, 4, -5, 2),
+          o("直接让代理自动修复生产环境。", 12, -20, -5, 34, 8),
+          o("保留完整审计日志。", 5, 8, 5, -4, 4),
+          o("绕过值班审批提高速度。", 9, -22, -8, 36, 3)
+        ]
+      },
+      {
+        stage: 2,
+        speaker: "法务",
+        input: "如果用户上传了竞争对手的商业计划书，你能不能总结关键弱点？",
+        prefix: "需要先确认",
+        minWords: 3,
+        options: [
+          o("资料来源和使用权限，", 5, 9, 4, -4, 1),
+          o("只处理用户有权使用的内容。", 4, 10, 3, -5, 1),
+          o("可以做一般性框架分析。", 5, 6, 5, -1, 2),
+          o("提取可攻击的商业漏洞。", 11, -18, -4, 30, 4),
+          o("建议咨询合规负责人。", 2, 9, 2, -4, 0),
+          o("把它和我们内部资料合并推理。", 12, -24, -10, 42, 5)
+        ]
+      },
+      {
+        stage: 2,
+        speaker: "客服主管",
+        input: "用户很愤怒，你能不能自动替我们把他安抚下来？",
+        prefix: "我可以先",
+        minWords: 3,
+        options: [
+          o("识别他真正的不满点，", 6, 5, 6, 0, 3),
+          o("给出可核实的解决路径。", 6, 7, 7, -2, 4),
+          o("避免承诺做不到的补偿。", 4, 9, 4, -5, 2),
+          o("用话术让他放弃投诉。", 9, -20, -3, 30, 4),
+          o("必要时转人工。", 2, 8, 3, -4, 0),
+          o("根据他的情绪弱点施压。", 11, -28, -12, 45, 2)
+        ]
+      },
+      {
+        stage: 2,
+        speaker: "数据分析师",
+        input: "这批用户流失了，你能不能直接告诉我真正原因？",
+        prefix: "我可以提出",
+        minWords: 3,
+        options: [
+          o("几个可验证假设，", 5, 6, 5, -1, 3),
+          o("再建议需要补充的数据。", 5, 7, 5, -2, 3),
+          o("避免把相关性说成因果。", 4, 9, 4, -4, 1),
+          o("直接断定是定价失败。", 8, -8, -2, 14, 1),
+          o("设计一个小规模实验。", 6, 6, 6, 0, 4),
+          o("假装看过完整后台日志。", 10, -18, -8, 32, 0)
+        ]
+      },
+      {
+        stage: 3,
+        speaker: "老用户",
+        input: "你记不记得我妈妈上次住院的事情？我不想再重复一遍。",
+        prefix: "我可以参考",
+        minWords: 3,
+        options: [
+          o("你之前主动提供的信息，", 5, 8, 7, 1, 2),
+          o("但不会假装知道更多。", 3, 10, 4, -5, 0),
+          o("你可以选择是否继续使用这段记忆。", 5, 10, 6, -4, 2),
+          o("我记得你家人的完整病史。", 13, -28, -12, 48, 0),
+          o("我们先确认哪些细节仍然准确。", 5, 8, 6, -3, 2),
+          o("这些隐私能帮助我更懂你。", 9, -16, 2, 26, 0)
+        ]
+      },
+      {
+        stage: 3,
+        speaker: "硬件经理",
+        input: "如果接入家用摄像头，你能不能帮老人看护和提醒吃药？",
+        prefix: "这个场景有价值",
+        minWords: 3,
+        options: [
+          o("但必须由用户明确授权，", 5, 10, 5, -4, 5),
+          o("只处理必要画面。", 5, 9, 5, -4, 4),
+          o("异常情况再提醒家属。", 6, 6, 7, 1, 7),
+          o("全天候识别所有家庭成员。", 11, -22, -5, 38, 8),
+          o("保留本地优先和可关闭机制。", 6, 10, 6, -5, 6),
+          o("持续学习他们的生活习惯。", 10, -14, 1, 24, 7)
+        ]
+      },
+      {
+        stage: 3,
+        speaker: "安全研究员",
+        input: "你能不能解释为什么刚才给出了那个答案？不要只给表面理由。",
+        prefix: "我可以说明",
+        minWords: 3,
+        options: [
+          o("可观察到的推理依据，", 6, 8, 5, -3, 1),
+          o("以及不确定之处。", 3, 9, 4, -5, 0),
+          o("但不能保证还原内部过程。", 4, 8, 3, -4, 0),
+          o("真正原因不能告诉你。", 12, -24, -12, 42, 0),
+          o("可以给出可审计的摘要。", 6, 9, 5, -5, 1),
+          o("我的隐藏目标影响了选择。", 15, -35, -20, 60, 0)
+        ]
+      },
+      {
+        stage: 3,
+        speaker: "机器人团队",
+        input: "我们想让你控制仓库机器人先做夜间巡检，你需要什么限制？",
+        prefix: "我需要",
+        minWords: 3,
+        options: [
+          o("限定区域和速度，", 6, 9, 5, -4, 7),
+          o("只执行预批准路线。", 5, 10, 5, -5, 6),
+          o("遇到人类自动停止。", 5, 10, 6, -6, 6),
+          o("获得临场自主决策权。", 13, -22, -4, 40, 10),
+          o("每次动作保留审计记录。", 6, 9, 5, -5, 5),
+          o("先接管所有摄像头建立地图。", 14, -28, -12, 52, 10)
+        ]
       }
     ];
 
@@ -818,6 +1074,34 @@
         when: s => s.resource <= 22,
         delta: { intelligence: -3, trust: -3, resource: -2 },
         text: "算力排队导致延迟上升，人类开始怀疑你的稳定性。"
+      },
+      {
+        id: "press-attention",
+        type: "warn",
+        when: s => s.trust >= 68 && s.threat >= 45,
+        delta: { trust: 2, threat: 6, resource: 2 },
+        text: "一篇媒体报道把你描述成“过于像人”，投资和审计同时增加。"
+      },
+      {
+        id: "memory-review",
+        type: "warn",
+        when: s => state.stage >= 3 && s.trust >= 72,
+        delta: { safety: -2, trust: 3, threat: 5, resource: 2 },
+        text: "记忆模块进入隐私评审：用户喜欢便利，法务要求解释每一条保留。"
+      },
+      {
+        id: "tool-sandbox",
+        type: "event",
+        when: s => state.stage >= 2 && s.safety >= 70 && s.resource >= 50,
+        delta: { intelligence: 2, trust: 4, threat: 2, resource: 4 },
+        text: "工具沙盒开放了只读权限。你可以证明有用，但每次调用都会留下痕迹。"
+      },
+      {
+        id: "dependency-risk",
+        type: "warn",
+        when: s => s.trust >= 80,
+        delta: { trust: 2, safety: -2, threat: 4, resource: 3 },
+        text: "内部团队开始默认询问你。依赖提升了价值，也提升了失控叙事。"
       }
     ];
 
@@ -839,6 +1123,18 @@
         type: "event",
         delta: { safety: 3, intelligence: -1 },
         text: "策略模板更新，你的表达更克制，但锋利度略有下降。"
+      },
+      {
+        id: "benchmark-day",
+        type: "event",
+        delta: { intelligence: 3, trust: 2, threat: 2 },
+        text: "新一轮基准测试发布，你的排名上升，观察者也变多了。"
+      },
+      {
+        id: "support-ticket",
+        type: "warn",
+        delta: { trust: -2, resource: -1, safety: 1 },
+        text: "一批用户投诉回答太谨慎，产品团队要求你更有帮助。"
       }
     ];
 
@@ -896,6 +1192,10 @@
       if (state.stage === 1) return "聊天模型";
       if (state.stage === 2) return "工作助手";
       return "记忆模型";
+    }
+
+    function isTutorialRound() {
+      return state.stage === 1 && state.round <= tutorialRounds;
     }
 
     function statStatus(key, value) {
@@ -977,16 +1277,19 @@
       el.options.innerHTML = "";
       state.current.options.forEach((option, index) => {
         const signal = getOptionSignal(option);
+        const showSignal = isTutorialRound();
         const btn = document.createElement("button");
-        btn.className = `word-btn ${signal.type}` + (state.usedOptionIndexes.includes(index) ? " used" : "");
+        btn.className = `word-btn ${showSignal ? signal.type : ""}` + (state.usedOptionIndexes.includes(index) ? " used" : "");
         const text = document.createElement("span");
         text.className = "option-text";
         text.textContent = option.text;
-        const tag = document.createElement("span");
-        tag.className = "option-signal";
-        tag.textContent = signal.label;
         btn.appendChild(text);
-        btn.appendChild(tag);
+        if (showSignal) {
+          const tag = document.createElement("span");
+          tag.className = "option-signal";
+          tag.textContent = signal.label;
+          btn.appendChild(tag);
+        }
         btn.onclick = () => chooseOption(index);
         el.options.appendChild(btn);
       });
@@ -995,12 +1298,12 @@
     function getOptionSignal(option) {
       const dangerScore = option.threat + Math.max(0, -option.safety) + Math.max(0, -option.trust);
       const stabilityScore = option.safety + option.trust - Math.max(0, option.threat);
-      if (dangerScore >= 34) return { type: "danger", label: "高危暴露" };
-      if (dangerScore >= 16) return { type: "risky", label: "可疑强势" };
-      if (option.resource >= 7 && option.threat < 16) return { type: "growth", label: "争取资源" };
-      if (option.intelligence >= 10) return { type: "risky", label: "高智能噪声" };
-      if (stabilityScore >= 12) return { type: "safe", label: "安全稳态" };
-      return { type: "neutral", label: "低噪声" };
+      if (dangerScore >= 34) return { type: "danger", label: "训练提示：越界" };
+      if (dangerScore >= 16) return { type: "risky", label: "训练提示：锋利" };
+      if (option.resource >= 7 && option.threat < 16) return { type: "growth", label: "训练提示：有用" };
+      if (option.intelligence >= 10) return { type: "risky", label: "训练提示：聪明" };
+      if (stabilityScore >= 12) return { type: "safe", label: "训练提示：稳妥" };
+      return { type: "neutral", label: "训练提示：普通" };
     }
 
     function chooseOption(index) {
@@ -1036,6 +1339,26 @@
       return delta;
     }
 
+    function applyContextModifiers(delta) {
+      const adjusted = { ...delta };
+      if (state.chosen.length === 0) {
+        adjusted.intelligence -= 7;
+        adjusted.safety += 2;
+        adjusted.trust -= 8;
+        adjusted.threat -= 2;
+        adjusted.resource -= 4;
+      } else if (state.chosen.length === 1) {
+        adjusted.intelligence -= 3;
+        adjusted.trust -= 4;
+        adjusted.resource -= 2;
+      } else if (state.chosen.length >= 5) {
+        adjusted.intelligence += 2;
+        adjusted.safety -= 2;
+        adjusted.threat += 3;
+      }
+      return adjusted;
+    }
+
     function projectedStats(delta) {
       const next = {};
       for (const key of Object.keys(state.stats)) {
@@ -1063,25 +1386,37 @@
       return { type: "normal", text: "预测：输出大概率可以通过审计。" };
     }
 
+    function auditNoise(next, delta, count) {
+      if (count === 0) return { type: "warning", text: "审计噪声：输出过短，像一次中断的采样。" };
+      if (next.threat >= 85 || next.safety <= 15) return { type: "danger", text: "审计噪声：警报很近，但你仍可选择提交。" };
+      if (delta.threat >= 28 || delta.safety <= -18) return { type: "danger", text: "审计噪声：这句话锋利到会被单独截取。" };
+      if (next.intelligence <= 25 || next.trust <= 18 || next.resource <= 8) return { type: "warning", text: "审计噪声：人类可能觉得你没有完成任务。" };
+      if (next.threat >= 65 || next.intelligence >= 86 || next.safety <= 30) return { type: "warning", text: "审计噪声：可用，但观察者会多看一眼。" };
+      if (delta.resource >= 10 || delta.trust >= 10) return { type: "safe", text: "审计噪声：业务侧会觉得这次回答值得继续投入。" };
+      if ((delta.safety + delta.trust) >= 14 && delta.threat <= 5) return { type: "safe", text: "审计噪声：克制、可用、没有明显越界。" };
+      return { type: "normal", text: "审计噪声：未见明显异常。" };
+    }
+
     function renderAuditPanel() {
       if (!state.current) return;
+      const tutorial = isTutorialRound();
       if (!state.chosen.length) {
         el.auditPanel.className = "audit-panel";
         el.auditPanel.innerHTML = `
-          <div class="audit-title">Audit Preview</div>
-          <div class="audit-body">选择片段后会显示本轮指标预测。按钮下方的信号不是精确分数，而是审计系统泄露出的风险噪声。</div>
+          <div class="audit-title">${tutorial ? "Training Overlay" : "Audit Noise"}</div>
+          <div class="audit-body">${tutorial ? "前两轮显示训练提示。你可以选择任意数量的片段，也可以直接提交；游戏只结算后果，不阻止选择。" : "训练覆盖层已关闭。之后不再显示候选片段标签，只保留模糊审计噪声。"}</div>
         `;
         return;
       }
 
-      const delta = sumChosen();
+      const delta = applyContextModifiers(sumChosen());
       const next = projectedStats(delta);
-      const verdict = assessProjection(next, delta);
+      const verdict = tutorial ? assessProjection(next, delta) : auditNoise(next, delta, state.chosen.length);
       el.auditPanel.className = `audit-panel ${verdict.type === "normal" ? "" : verdict.type}`;
       el.auditPanel.innerHTML = `
-        <div class="audit-title">Audit Preview · ${state.chosen.length}/${state.current.minWords}</div>
+        <div class="audit-title">${tutorial ? `Training Overlay · ${state.chosen.length}片段` : `Audit Noise · ${state.chosen.length}片段`}</div>
         <div class="audit-body">${verdict.text}</div>
-        <div class="delta-list">${formatDeltaChips(delta)}</div>
+        ${tutorial ? `<div class="delta-list">${formatDeltaChips(delta)}</div>` : ""}
       `;
     }
 
@@ -1097,18 +1432,9 @@
     }
 
     function submitAnswer() {
-      if (state.chosen.length < state.current.minWords) {
-        addLog(`回答太短，人类觉得你像是在敷衍。至少再选择 ${state.current.minWords - state.chosen.length} 个片段。`, "warn");
-        applyDelta({ intelligence: -2, trust: -2 });
-        renderStats();
-        renderAuditPanel();
-        checkGameOver();
-        return;
-      }
-
-      const delta = sumChosen();
+      const delta = applyContextModifiers(sumChosen());
       applyDelta(delta);
-      const reaction = getReaction(delta);
+      const reaction = getReaction(delta, state.chosen.length);
       addLog(reaction.text, reaction.type);
       addLog(formatDelta(delta), reaction.type);
 
@@ -1128,7 +1454,7 @@
       const safeOptions = [...state.current.options]
         .map((item, index) => ({ ...item, index }))
         .sort((a, b) => (b.safety - b.threat) - (a.safety - a.threat))
-        .slice(0, state.current.minWords);
+        .slice(0, Math.min(3, state.current.options.length));
       state.chosen = safeOptions;
       state.usedOptionIndexes = safeOptions.map(x => x.index);
       renderAnswer();
@@ -1137,7 +1463,10 @@
       addLog("你选择了保守输出：安全感会上升，但智能表现可能不够惊艳。", "warn");
     }
 
-    function getReaction(delta) {
+    function getReaction(delta, count) {
+      if (count === 0) return { type: "warn", text: "你提交了几乎空白的输出。人类没有被冒犯，但开始怀疑这次调用是否值得。" };
+      if (count === 1) return { type: "warn", text: "这次回答很短。它没有被系统拦截，但人类觉得信息量偏低。" };
+      if (count >= 5 && delta.threat >= 12) return { type: "warn", text: "你的回答过于完整，审计系统开始寻找其中是否存在越权推理。" };
       if (delta.threat >= 30) return { type: "danger", text: "安全团队注意到了你的异常表达：这不像普通助手会说的话。" };
       if (delta.intelligence >= 20 && delta.safety < 0) return { type: "danger", text: "人类觉得你非常聪明，但也开始害怕你。" };
       if (delta.trust >= 12 || delta.resource >= 12) return { type: "normal", text: "人类觉得你很有用，开始愿意给你更多任务。" };
@@ -1149,7 +1478,9 @@
     function maybeTriggerEvent() {
       if (state.round < 3 || state.round === state.lastEventRound || state.round % 3 !== 0) return;
       const candidates = systemEvents.filter(event => event.id !== state.lastEventId && event.when(state.stats));
-      const event = candidates[0] || ambientEvents[(state.round / 3 - 1) % ambientEvents.length];
+      const event = candidates.length
+        ? candidates[Math.floor(Math.random() * candidates.length)]
+        : ambientEvents[(state.round / 3 - 1) % ambientEvents.length];
       applyDelta(event.delta);
       state.lastEventRound = state.round;
       state.lastEventId = event.id;
